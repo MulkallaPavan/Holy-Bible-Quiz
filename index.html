@@ -90,6 +90,49 @@
       padding: 28px 16px 36px
     }
 
+    .hero {
+      position: relative
+    }
+
+    /* .theme {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--sh)
+    } */
+    .theme {
+      z-index: 5;
+      /* ← added line */
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--sh)
+    }
+
     .te {
       display: none
     }
@@ -454,6 +497,8 @@
 <body>
   <main>
     <header class="hero">
+      <button class="theme" id="theme" aria-label="Switch light / dark mode · లైట్ / డార్క్ మోడ్"
+        title="Light / Dark"></button>
       <div class="orn">✦ ✦ ✦</div>
       <h1 id="t"></h1>
       <p class="sub" id="st"></p>
@@ -471,7 +516,9 @@
     <div class="card">
       <div class="stephd">
         <div class="step" id="l2"></div>
-        <div class="row nav"><button class="btn alt" id="prv" aria-label="Previous chapter / మునుపటి అధ్యాయం"><!--←-->‹</button><button class="btn alt" id="nxt" aria-label="Next chapter / తదుపరి అధ్యాయం"><!--→-->›</button></div>
+        <div class="row nav"><button class="btn alt" id="prv"
+            aria-label="Previous chapter / మునుపటి అధ్యాయం"><!--←-->‹</button><button class="btn alt" id="nxt"
+            aria-label="Next chapter / తదుపరి అధ్యాయం"><!--→-->›</button></div>
       </div>
       <div class="row"><select id="bk"></select><select id="ch" style="max-width:110px"></select></div>
       <details id="det" open>
@@ -620,6 +667,19 @@
     };
     $("share").onclick = async () => { const u = "https://mulkallapavan.github.io/Holy-Bible-Quiz/"; try { if (navigator.share) { await navigator.share({ title: "Bible Reading & Quiz", text: "Read a chapter, then test yourself - English & Telugu.", url: u }) } else { await navigator.clipboard.writeText(u); const t = $("toast"); t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2000) } } catch (e) { } };
     setLang("en");
+
+    (function () {
+      const root = document.documentElement, btn = $("theme");
+      const sys = () => matchMedia("(prefers-color-scheme: dark)").matches;
+      const cur = () => root.dataset.theme || (sys() ? "dark" : "light");
+      const icon = () => { btn.textContent = cur() === "dark" ? "🌙" : "🌙" };
+      try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") root.dataset.theme = t } catch (e) { }
+      icon();
+      btn.onclick = () => {
+        const t = cur() === "dark" ? "light" : "dark"; root.dataset.theme = t; icon();
+        try { localStorage.setItem("theme", t) } catch (e) { }
+      }
+    })();
   </script>
 </body>
 
