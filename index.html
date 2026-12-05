@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
+<!-- <html lang="en"> -->
 
 <head>
   <meta charset="utf-8">
@@ -671,7 +672,8 @@
     (function () {
       const root = document.documentElement, btn = $("theme");
       const sys = () => matchMedia("(prefers-color-scheme: dark)").matches;
-      const cur = () => root.dataset.theme || (sys() ? "dark" : "light");
+      // const cur = () => root.dataset.theme || (sys() ? "dark" : "light");
+      const cur = () => root.dataset.theme || "dark";
       const icon = () => { btn.textContent = cur() === "dark" ? "🌙" : "🌙" };
       try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") root.dataset.theme = t } catch (e) { }
       icon();
