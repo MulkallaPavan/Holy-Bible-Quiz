@@ -674,7 +674,7 @@
       const sys = () => matchMedia("(prefers-color-scheme: dark)").matches;
       // const cur = () => root.dataset.theme || (sys() ? "dark" : "light");
       const cur = () => root.dataset.theme || "dark";
-      const icon = () => { btn.textContent = cur() === "dark" ? "🌙" : "🌙" };
+      const icon = () => { btn.textContent = cur() === "dark" ? "🔆" : "🌙" };
       try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "light") root.dataset.theme = t } catch (e) { }
       icon();
       btn.onclick = () => {
